@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090d">
+  <title>web-games · 网页游戏合集</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090d;
+      --panel: #121821;
+      --line: #252d3b;
+      --text: #e9eef7;
+      --muted: #8e99ab;
+      --accent: #f1b84b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 15% 0%, #1a2130 0, transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+    header { padding: 80px 0 44px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 14px 0 12px; font-size: clamp(38px, 7vw, 66px); letter-spacing: .03em; line-height: 1.05; }
+    .lead { margin: 0; max-width: 56ch; color: var(--muted); line-height: 1.8; }
+    main { flex: 1; padding: 52px 0 80px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .section-head h2 { margin: 0; font-size: 20px; font-weight: 600; }
+    .section-head span { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 262px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(155deg, #171f2b, #0d1219);
+      overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: #4a5972; transform: translateY(-3px); }
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -46px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(241, 184, 75, .16), transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border: 1px solid #6c542a;
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+    .card h3 { margin: 22px 0 8px; font-size: 24px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+    .tags span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { background: #202a38; border-color: #55647c; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1205; font-weight: 600; }
+    .btn.primary:hover { background: #ffca68; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    footer { padding: 24px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 560px) {
+      header { padding-top: 56px; }
+      main { padding-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">web-games</div>
+      <h1>网页游戏合集</h1>
+      <p class="lead">打开浏览器就能玩的小游戏。每个游戏都放在自己的目录里，互不依赖，可以单独打开、复制或部署。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-head">
+      <h2>全部游戏</h2>
+      <span>共 1 款</span>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <span class="badge">NES 复刻</span>
+        <h3>坦克大战</h3>
+        <p>按原版 ROM 数据复刻的 Battle City。35 张原版地图、单人 / 双人合作、自建关卡，守住基地并消灭全部敌军。</p>
+        <div class="tags">
+          <span>1–2 人</span>
+          <span>键盘 / 触屏</span>
+          <span>无需安装</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="games/tank-battle/index.html">开始游戏</a>
+          <a class="btn" href="games/tank-battle/README.md">游戏说明</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">纯静态页面 · 无需构建 · <a href="README.md" style="color: inherit;">项目说明</a></div>
+  </footer>
+</body>
+</html>

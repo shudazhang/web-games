@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07090d">
+  <title>坦克大战 · Battle City NES 复刻</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">▲</span>
+        <div>
+          <h1>坦克大战</h1>
+          <p>BATTLE CITY · 按原版 NES ROM 数据复刻</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-pause" class="chip-btn" type="button">暂停</button>
+        <button id="btn-mute" class="chip-btn" type="button">音效 开</button>
+        <button id="btn-title" class="chip-btn" type="button">返回标题</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="game-area">
+        <canvas id="game" width="256" height="224" aria-label="坦克大战游戏画面"></canvas>
+        <div class="crt" aria-hidden="true"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="card">
+          <h2>操作</h2>
+          <ul class="keys">
+            <li><span>1P 移动 / 开火</span><b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>J</kbd></b></li>
+            <li><span>2P 移动 / 开火</span><b><kbd>方向键</kbd> + <kbd>小键盘0</kbd> / <kbd>/</kbd></b></li>
+            <li><span>单人时方向键</span><b>同样控制 1P,<kbd>空格</kbd>也可开火</b></li>
+            <li><span>确认 / 选关</span><b><kbd>Enter</kbd> 确认,<kbd>←</kbd><kbd>→</kbd> 选关(1–35)</b></li>
+            <li><span>暂停 / 静音</span><b><kbd>P</kbd> / <kbd>Esc</kbd>,<kbd>M</kbd> 静音</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>原版规则</h2>
+          <p>35 张原版地图、每关 20 辆敌军、原版出兵顺序与闪红道具坦克(第 4/11/18 辆)。守护底部鹰基地,消灭全部敌军过关;基地被毁或全员阵亡则 GAME OVER。</p>
+          <p>双人合作每人 3 条命,误伤队友只会短暂定身。每 20000 分加一条命。</p>
+        </div>
+        <div class="card legend">
+          <h2>道具</h2>
+          <ul>
+            <li><i class="dot star"></i>★ 星 — 火力升级(1★ 加速弹,2★ 双发,3★ 破钢墙)</li>
+            <li><i class="dot bomb"></i>炸弹 — 清除场上全部敌军</li>
+            <li><i class="dot helmet"></i>头盔 — 无敌护盾</li>
+            <li><i class="dot shovel"></i>铲子 — 基地砖墙变钢墙约 20 秒</li>
+            <li><i class="dot tankicon"></i>坦克 — 增加 1 条命</li>
+            <li><i class="dot clock"></i>时钟 — 冻结敌军约 10 秒</li>
+          </ul>
+        </div>
+        <div class="card tips">
+          <h2>小贴士</h2>
+          <ul>
+            <li>标题画面可选 <b>1 PLAYER</b> / <b>2 PLAYERS</b> / <b>CONSTRUCTION</b>(自建关卡)。</li>
+            <li>开局选关画面按 <kbd>←</kbd><kbd>→</kbd> 可任意选关,<kbd>Enter</kbd> 开始。</li>
+            <li>砖块以 4×4 像素逐块剥落;3★ 子弹可击穿钢墙。</li>
+            <li>装甲坦克需命中 4 次,受损时颜色会变化。</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <div id="con-bar" class="con-bar hidden">
+      <span class="con-label">建造模式:</span>
+      <button class="chip-btn" data-con="tile" data-idx="0" type="button">空</button>
+      <button class="chip-btn" data-con="tile" data-idx="1" type="button">砖墙</button>
+      <button class="chip-btn" data-con="tile" data-idx="2" type="button">钢墙</button>
+      <button class="chip-btn" data-con="tile" data-idx="3" type="button">水面</button>
+      <button class="chip-btn" data-con="tile" data-idx="4" type="button">森林</button>
+      <button class="chip-btn" data-con="tile" data-idx="5" type="button">冰面</button>
+      <span class="con-sep"></span>
+      <button class="chip-btn primary" data-con="play" type="button">用此地图开始(1P)</button>
+      <button class="chip-btn" data-con="exit" type="button">返回标题</button>
+      <span class="con-hint">方向键移动光标 · J/空格/点击 放置 · K/右键 擦除 · 1-6/Tab 选材质</span>
+    </div>
+
+    <div class="touch-controls" id="touch-controls" aria-label="触屏控制">
+      <div class="dpad">
+        <button class="dpad-btn up" type="button" tabindex="-1" aria-label="上">▲</button>
+        <button class="dpad-btn left" type="button" tabindex="-1" aria-label="左">◀</button>
+        <button class="dpad-btn right" type="button" tabindex="-1" aria-label="右">▶</button>
+        <button class="dpad-btn down" type="button" tabindex="-1" aria-label="下">▼</button>
+      </div>
+      <div class="touch-right">
+        <button id="btn-start" class="start-btn" type="button" tabindex="-1" aria-label="开始/暂停">START</button>
+        <button id="btn-fire" class="fire-btn" type="button" tabindex="-1" aria-label="开火">开火</button>
+      </div>
+    </div>
+
+    <footer class="foot">键盘:1P WASD + J · 2P 方向键 + 小键盘0 / / · Enter 确认 · P/Esc 暂停 · M 静音</footer>
+  </div>
+
+  <script src="js/rom-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
