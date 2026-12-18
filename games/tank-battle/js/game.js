@@ -3,6 +3,7 @@
   'use strict';
   const TG = window.TG || {};
   const C = TG.C, R = TG.R, DIR = C.DIR, DX = C.DX, DY = C.DY, TT = C.TT;
+  const FX = C.FX, FY = C.FY;
   const STEP = 1 / 60;
 
   const K_UP = ['ArrowUp', 'KeyW'], K_DOWN = ['ArrowDown', 'KeyS'];
@@ -108,7 +109,7 @@
           const rect = this.canvas.getBoundingClientRect();
           const lx = Math.floor((e.clientX - rect.left) / rect.width * 256);
           const ly = Math.floor((e.clientY - rect.top) / rect.height * 224) + 8; // 逻辑坐标(含顶部 8px 裁切)
-          const mc = Math.floor((lx - 16) / 16), mr = Math.floor((ly - 16) / 16);
+          const mc = Math.floor((lx - FX) / 16), mr = Math.floor((ly - FY) / 16);
           if (mc < 0 || mc > 12 || mr < 0 || mr > 12) return;
           this.con.cx = mc; this.con.cy = mr;
           const erase = e.button === 2;
@@ -349,7 +350,7 @@
     /* ================= 地形与碰撞 ================= */
 
     cellType(x, y) {
-      const col = (x - 16) >> 3, row = (y - 16) >> 3;
+      const col = (x - FX) >> 3, row = (y - FY) >> 3;
       if (col < 0 || col > 25 || row < 0 || row > 25) return TT.STEEL;
       return this.types[row * 26 + col];
     }
@@ -359,11 +360,11 @@
     }
 
     canPlaceTank(x, y) {
-      if (x < 16 || y < 16 || x + 16 > 224 || y + 16 > 224) return false;
+      if (x < FX || y < FY || x + 16 > FX + C.FIELD || y + 16 > FY + C.FIELD) return false;
       const E = C.EAGLE;
       if (x < E.x + E.w && x + 16 > E.x && y < E.y + E.h && y + 16 > E.y) return false;
-      const c0 = (x - 16) >> 3, c1 = (x + 15 - 16) >> 3;
-      const r0 = (y - 16) >> 3, r1 = (y + 15 - 16) >> 3;
+      const c0 = (x - FX) >> 3, c1 = (x + 15 - FX) >> 3;
+      const r0 = (y - FY) >> 3, r1 = (y + 15 - FY) >> 3;
       for (let r = r0; r <= r1; r++) {
         for (let c = c0; c <= c1; c++) {
           const t = this.types[r * 26 + c];
@@ -727,9 +728,9 @@
     bulletCollide(b) {
       const bx = b.x, by = b.y;
       // 1) 边界
-      if (bx < 16 || bx > 223 || by < 16 || by > 223) {
-        const ex = Math.max(16, Math.min(223, bx));
-        const ey = Math.max(16, Math.min(223, by));
+      if (bx < FX || bx > FX + C.FIELD - 1 || by < FY || by > FY + C.FIELD - 1) {
+        const ex = Math.max(FX, Math.min(FX + C.FIELD - 1, bx));
+        const ey = Math.max(FY, Math.min(FY + C.FIELD - 1, by));
         b.alive = false;
         this.addImpact(ex, ey, b.dir);
         this.sfx.steel();
@@ -744,8 +745,8 @@
         return;
       }
       // 3) 地形
-      const c0 = Math.max(0, ((bx - 4) - 16) >> 3), c1 = Math.min(25, ((bx + 3) - 16) >> 3);
-      const r0 = Math.max(0, ((by - 4) - 16) >> 3), r1 = Math.min(25, ((by + 3) - 16) >> 3);
+      const c0 = Math.max(0, ((bx - 4) - FX) >> 3), c1 = Math.min(25, ((bx + 3) - FX) >> 3);
+      const r0 = Math.max(0, ((by - 4) - FY) >> 3), r1 = Math.min(25, ((by + 3) - FY) >> 3);
       let hitBrick = false, hitSteel = false;
       for (let r = r0; r <= r1; r++) {
         for (let c = c0; c <= c1; c++) {
@@ -1204,11 +1205,10 @@
       R.setBgPalette(palIdx);
       R.clear();
 
-      // 边界灰色块 (tile 0xFC), HUD 区域留黑
+      // 边界灰色块 (tile 0xFC)：左右各 1 列，HUD 区域留黑
       for (let r = 0; r < 30; r++) {
         for (let c = 0; c < 32; c++) {
-          if (r >= 2 && r <= 27 && c >= 2 && c <= 27) continue; // 战场
-          if (r >= 2 && r <= 27 && c >= 28) continue;           // HUD 区
+          if (r >= 2 && r <= 27 && c !== 0 && c !== 27) continue;
           R.bgTileAt(0xFC, c, r, 0, false);
         }
       }
@@ -1225,7 +1225,7 @@
           if (ty === TT.BRICK) slot = 0;
           else if (ty === TT.WATER) slot = 1;
           else if (ty === TT.STEEL || ty === TT.ICE) slot = 3;
-          R.bgTile(t, 16 + c * 8, 16 + r * 8, slot, false);
+          R.bgTile(t, FX + c * 8, FY + r * 8, slot, false);
         }
       }
 
@@ -1302,7 +1302,7 @@
       for (let r = 0; r < 26; r++) {
         for (let c = 0; c < 26; c++) {
           const idx = r * 26 + c;
-          if (this.types[idx] === TT.TREE) R.bgTile(0x22, 16 + c * 8, 16 + r * 8, 2, false);
+          if (this.types[idx] === TT.TREE) R.bgTile(0x22, FX + c * 8, FY + r * 8, 2, false);
         }
       }
 
@@ -1405,11 +1405,10 @@
       const ROMT = window.TG_ROM.tileType;
       const nibMap = [13, 4, 9, 10, 11, 12];
       const slotMap = [0, 0, 3, 1, 2, 3];
-      // 边框
+      // 边框：左右各 1 列
       for (let r = 0; r < 30; r++) {
         for (let c = 0; c < 32; c++) {
-          if (r >= 2 && r <= 27 && c >= 2 && c <= 27) continue;
-          if (r >= 2 && r <= 27 && c >= 28) continue;
+          if (r >= 2 && r <= 27 && c !== 0 && c !== 27) continue;
           R.bgTileAt(0xFC, c, r, 0, false);
         }
       }
@@ -1423,18 +1422,18 @@
           for (let k = 0; k < 4; k++) {
             const t = ROMT[nib * 4 + k];
             if (!t) continue;
-            R.bgTile(t, 16 + mc * 16 + (k & 1) * 8, 16 + mr * 16 + (k >= 2 ? 8 : 0), slot, false);
+            R.bgTile(t, FX + mc * 16 + (k & 1) * 8, FY + mr * 16 + (k >= 2 ? 8 : 0), slot, false);
           }
         }
       }
       // 基地护墙 + 鹰
       for (let i = 0; i < C.WALL_META.length; i++) {
         const mr = C.WALL_META[i][0], mc = C.WALL_META[i][1];
-        for (let k = 0; k < 4; k++) R.bgTile(0x0F, 16 + mc * 16 + (k & 1) * 8, 16 + mr * 16 + (k >= 2 ? 8 : 0), 0, false);
+        for (let k = 0; k < 4; k++) R.bgTile(0x0F, FX + mc * 16 + (k & 1) * 8, FY + mr * 16 + (k >= 2 ? 8 : 0), 0, false);
       }
       R.drawEagle(C.EAGLE.x, C.EAGLE.y, false);
       // 光标
-      const cx = 16 + this.con.cx * 16, cy = 16 + this.con.cy * 16;
+      const cx = FX + this.con.cx * 16, cy = FY + this.con.cy * 16;
       const blink = (this.frame >> 3) & 1;
       if (blink) {
         R.fillRect(cx - 1, cy - 1, 18, 2, R.spPals[0][3]);
