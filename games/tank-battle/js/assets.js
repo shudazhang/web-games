@@ -195,7 +195,9 @@
   /* ---------- 精灵绘制 ---------- */
   // 坦克: base(玩家 0x00/0x20/0x40/0x60, 敌 0x80/0xA0/0xC0/0xE0), 方向 0..3, 帧 0/1
   function drawTank(base, dir, frame, x, y, spSlot) {
-    const T = base + dir * 8 + frame * 4;
+    // ROM 中左右方向的图块顺序与逻辑 DIR 相反：1 是向左图，3 是向右图
+    const spriteDir = dir === 1 ? 3 : dir === 3 ? 1 : dir;
+    const T = base + spriteDir * 8 + frame * 4;
     sprite(T, x, y, spSlot);
     sprite(T + 2, x + 8, y, spSlot);
   }

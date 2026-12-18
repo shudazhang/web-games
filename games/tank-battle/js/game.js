@@ -752,13 +752,9 @@
           const idx = r * 26 + c;
           const t = this.types[idx];
           if (t === TT.BRICK) {
-            const cx = 16 + c * 8, cy = 16 + r * 8;
-            const right = bx >= cx + 4, bottom = by >= cy + 4;
-            const bit = bottom ? (right ? 8 : 4) : (right ? 2 : 1);
-            const newMask = this.tiles[idx] & ~bit;
             hitBrick = true;
-            if (newMask === 0) { this.types[idx] = TT.EMPTY; this.tiles[idx] = 0; }
-            else this.tiles[idx] = newMask;
+            this.types[idx] = TT.EMPTY;
+            this.tiles[idx] = 0;
           } else if (t === TT.STEEL) {
             hitSteel = true;
             if (b.heavy) { this.types[idx] = TT.EMPTY; this.tiles[idx] = 0; }
