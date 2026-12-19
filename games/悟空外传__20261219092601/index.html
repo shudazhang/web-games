@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1020">
+  <title>悟空外传 · 网页复刻</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">悟</span>
+        <div>
+          <h1>悟空外传</h1>
+          <p>WUKONG SIDE STORY · 纯前端剧情冒险</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-menu" class="chip-btn" type="button">菜单</button>
+        <button id="btn-mute" class="chip-btn" type="button">音效 开</button>
+        <button id="btn-title" class="chip-btn" type="button">标题</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="game-area">
+        <canvas id="game" width="416" height="320" aria-label="悟空外传游戏画面"></canvas>
+        <div class="crt" aria-hidden="true"></div>
+      </div>
+
+      <aside class="panel">
+        <div class="card">
+          <h2>操作</h2>
+          <ul class="keys">
+            <li><span>移动 / 选择</span><b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>方向键</kbd></b></li>
+            <li><span>确认 / 对话</span><b><kbd>J</kbd> / <kbd>空格</kbd> / <kbd>Enter</kbd></b></li>
+            <li><span>取消 / 菜单</span><b><kbd>K</kbd> / <kbd>Esc</kbd> / <kbd>X</kbd></b></li>
+            <li><span>打开菜单</span><b><kbd>M</kbd> / <kbd>I</kbd></b></li>
+            <li><span>静音</span><b><kbd>N</kbd></b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>冒险提示</h2>
+          <p>在地图上走动会遭遇妖怪。靠近 NPC 按确认键交谈，站到出口或台阶上会自动前往下一区域。菜单里可以整理道具、装备、队伍与存档。</p>
+        </div>
+        <div class="card tips">
+          <h2>战斗</h2>
+          <p>回合制：选择「攻击」使用当前武器普通攻击，选择「技能」消耗灵力，选择「道具」使用恢复类物品，选择「逃跑」尝试脱离。</p>
+        </div>
+      </aside>
+    </main>
+
+    <div class="touch-controls" id="touch-controls" aria-label="触屏控制">
+      <div class="dpad">
+        <button class="dpad-btn up" type="button" tabindex="-1" aria-label="上">▲</button>
+        <button class="dpad-btn left" type="button" tabindex="-1" aria-label="左">◀</button>
+        <button class="dpad-btn right" type="button" tabindex="-1" aria-label="右">▶</button>
+        <button class="dpad-btn down" type="button" tabindex="-1" aria-label="下">▼</button>
+      </div>
+      <div class="touch-right">
+        <button id="btn-confirm" class="fire-btn" type="button" tabindex="-1" aria-label="确认">确认</button>
+        <button id="btn-cancel" class="start-btn" type="button" tabindex="-1" aria-label="取消">取消</button>
+      </div>
+    </div>
+
+    <footer class="foot">键盘：WASD/方向键移动 · J/空格确认 · K/Esc取消 · M菜单 · N静音 · 进度自动保存在本机浏览器</footer>
+  </div>
+
+  <!-- 数据由 content-dev 从 game.json 生成；必须在引擎脚本之前加载 -->
+  <script src="data/game-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

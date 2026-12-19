@@ -1,0 +1,170 @@
+{
+  "game": "悟空外传 (简) (147201688繁转简)(16Mb).md",
+  "platform": "Sega Genesis / Mega Drive",
+  "emulator": "romdev 0.174.0 / genesis_plus_gx",
+  "framebuffer": { "width": 320, "height": 224, "note": "boot 256x224 then native 320x224" },
+  "capturedBy": "capture-dev",
+  "capturedAt": "2026-12-19",
+  "method": {
+    "transport": "MCP over HTTP POST http://127.0.0.1:7331/mcp with mcp-session-id header; args built with node JSON.stringify (UTF-8) to avoid shell encoding issues",
+    "romLoad": "loadMedia({platform:'genesis', path:<abs UTF-8 path>}), 5 settle frames",
+    "principles": "large frame steps and input sequences; no per-frame loops; runtime/game files untouched; only reference/ written",
+    "staging": "screenshots written to ASCII /tmp/capstage then copied into reference/ to avoid UTF-8 path issues in the MCP server"
+  },
+  "captures": [
+    {
+      "file": "title.png",
+      "meaning": "标题画面：悟空外伝 logo、四位主角立绘、底部闪烁的 PUSH START BUTTON",
+      "stateAfterLoad": true,
+      "framesFromLoad": 1980,
+      "buttons": [],
+      "sequence": [
+        "frame.stepAndShot frames=120 (title anim partial)",
+        "frame.stepAndShot frames=300",
+        "frame.stepAndShot frames=300 (flying hero anim)",
+        "frame.stepAndShot frames=600 (logo appears)",
+        "frame.stepAndShot frames=600 (PUSH START BUTTON blink on)",
+        "frame.stepAndShot frames=20 x3 -> pick blink-on frame"
+      ],
+      "note": "PUSH START BUTTON blinks ~40 frames; title demo loops. Chosen frame has text visible."
+    },
+    {
+      "file": "menu.png",
+      "meaning": "主菜单：重新开始 / 载入档案，下方四个存档槽（天字壹号等）",
+      "framesFromLoad": 2634,
+      "buttons": ["START held 30 frames"],
+      "sequence": [
+        "from title: input.sequence steps=[{frames:30, input:{ports:[{start:true}]}}]",
+        "frame.stepAndShot frames=120"
+      ],
+      "note": "A 2-frame START press during the demo loop was missed; a 30-frame hold registered reliably."
+    },
+    {
+      "file": "intro-01.png",
+      "meaning": "开场对话 1：老博士肖像「来来来，小空，我来介绍我的最新发明。。。」",
+      "framesFromLoad": 3088,
+      "buttons": ["A"],
+      "sequence": [
+        "from menu: input.press button=a frames=2",
+        "frame.stepAndShot frames=120 (portrait, text not yet drawn)",
+        "frame.stepAndShot frames=30",
+        "frame.stepAndShot frames=120 (typewriter)",
+        "frame.stepAndShot frames=180 (full text)"
+      ]
+    },
+    {
+      "file": "intro-02.png",
+      "meaning": "开场对话 2：老博士「这台哈雷1号，可是我心血的结晶。」",
+      "framesFromLoad": 3872,
+      "buttons": ["A"],
+      "sequence": [
+        "input.press button=a frames=3",
+        "frame.stepAndShot frames=240 (hero '时光' partial)",
+        "frame.stepAndShot frames=240 (black transition)",
+        "frame.stepAndShot frames=300 (full line)"
+      ]
+    },
+    {
+      "file": "intro-03.png",
+      "meaning": "开场对话 3：老博士「不仅可以带你穿梭时空 而且性能很好。」",
+      "framesFromLoad": 4176,
+      "buttons": ["A"],
+      "sequence": [
+        "input.press button=a frames=3",
+        "frame.stepAndShot frames=300"
+      ]
+    },
+    {
+      "file": "first-map.png",
+      "meaning": "第一张地图 / 石泉村：草地、土路、两座中式房屋、宝箱、蓝色存档/敌人标记、玩家角色",
+      "framesFromLoad": "~7000 (after full intro)",
+      "buttons": ["A x~90 (spaced 8 frames) to clear long intro", "D-pad walking up/right/down"],
+      "sequence": [
+        "input.sequence with 4/6/12/30/40 A presses (frames=8 each, 8-frame gaps) to clear intro dialogs",
+        "frame.stepAndShot frames=600 -> village appears",
+        "walk right/down to centre the village; capture"
+      ],
+      "note": "Intro is long (~10+ dialog pages); A press during typewriter only accelerates, needs repeats with gaps."
+    },
+    {
+      "file": "ingame-menu.png",
+      "meaning": "游戏内菜单：左上 装備/法術/物品/状態，右上金币 00050，底部状态栏 孫小空 体力25/25 法力00/00 状態健康 L01",
+      "framesFromLoad": "~8000",
+      "buttons": ["BUTTON B / A near blue crystal marker", "D-pad down/right"],
+      "sequence": [
+        "from village, walk down+right into blue crystal marker",
+        "menu overlay opened after button press",
+        "frame.stepAndShot frames=120"
+      ],
+      "note": "Blue/purple map markers act as interaction points (save/menu). START/B/C alone on open ground did not open the menu."
+    },
+    {
+      "file": "battle.png",
+      "meaning": "战斗画面：蓝天绿地战场，左侧怪物，右侧玩家，左下指令 攻击/法术/物品/逃跑，底部三人队伍栏（孫小空 HP25/25 MP0/0 LV01，两空位）",
+      "framesFromLoad": "~10500",
+      "buttons": ["D-pad random wander ~2000 steps x5 frames"],
+      "sequence": [
+        "input.sequence 2000 steps, each frames=5, directions cycling left/up/right/down in 50-step blocks",
+        "frame.stepAndShot frames=120 -> random encounter triggered"
+      ],
+      "note": "Encounters are random while walking on the field; ~10k frames of wandering produced the first encounter."
+    },
+    {
+      "file": "map-02.png",
+      "meaning": "第二张地图：竹林/野外区域，密集深绿竹林、横向棕色栅栏、中部凉亭/石桌、蓝色水域边缘，玩家角色在右侧",
+      "framesFromLoad": "~10700 (immediately after battle)",
+      "buttons": ["A x40 to attack through battle", "frame.stepAndShot frames=120"],
+      "sequence": [
+        "from battle: A presses to select 攻击 -> 集中攻击, repeatedly until victory",
+        "battle ends and scene transitions to a new forest map",
+        "frame.stepAndShot frames=120 to stabilise"
+      ],
+      "note": "Reached by winning the random encounter; visually distinct tileset from 石泉村 village."
+    }
+  ],
+  "resources": [
+    {
+      "file": "palette-live.hex",
+      "meaning": "实时 CRAM 调色板：64 色（4 通道 x16），含 #RRGGBB 与原始 9-bit CRAM word",
+      "how": "palette({source:'live', outputPath:...}) at village overworld; JSON colors converted to hex lines",
+      "framesFromLoad": "~2600"
+    },
+    {
+      "file": "tiles/vram-p0.png",
+      "meaning": "VRAM 图块表，调色板通道 0（复用先前会话采集）",
+      "how": "tiles({op:'png', ...}) from live VRAM, palette channel p0"
+    },
+    {
+      "file": "tiles/vram-p1.png",
+      "meaning": "VRAM 图块表，调色板通道 1（复用先前会话采集）",
+      "how": "tiles({op:'png', ...}) from live VRAM, palette channel p1"
+    },
+    {
+      "file": "tiles/vram-p2.png",
+      "meaning": "VRAM 图块表，调色板通道 2（复用先前会话采集）",
+      "how": "tiles({op:'png', ...}) from live VRAM, palette channel p2"
+    },
+    {
+      "file": "tiles/vram-p3.png",
+      "meaning": "VRAM 图块表，调色板通道 3（复用先前会话采集）",
+      "how": "tiles({op:'png', ...}) from live VRAM, palette channel p3"
+    }
+  ],
+  "reusedEarlierCaptures": [
+    { "file": "title-120.png", "meaning": "标题动画第 120 帧：云层与山景逐步绘制中" },
+    { "file": "title-420.png", "meaning": "标题动画第 420 帧：局部云块/山景" },
+    { "file": "after-start.png", "meaning": "按 START 后标题画面（PUSH START BUTTON 状态）" },
+    { "file": "intro.png", "meaning": "主菜单另一帧（与 menu.png 同场景，早前会话命名）" },
+    { "file": "new-game.png", "meaning": "开场对话「来来来，小空，」类型中途" },
+    { "file": "dialog-1.png", "meaning": "开场对话中间帧 1" },
+    { "file": "dialog-2.png", "meaning": "开场对话中间帧 2" },
+    { "file": "dialog-3.png", "meaning": "开场对话中间帧 3" },
+    { "file": "dialog-4.png", "meaning": "开场对话中间帧 4" },
+    { "file": "dialog-5.png", "meaning": "开场对话中间帧 5" },
+    { "file": "after-intro.png", "meaning": "开场过渡黑帧" },
+    { "file": "after-intro-2.png", "meaning": "开场对话「这台哈雷」" },
+    { "file": "intro-progress.png", "meaning": "开场对话「可不是我在吹牛的，它啊。。。」" },
+    { "file": "intro-progress2.png", "meaning": "开场对话推进中间帧" },
+    { "file": "after-long-intro.png", "meaning": "第一张地图（石泉村）早前会话采集的另一视角" }
+  ]
+}

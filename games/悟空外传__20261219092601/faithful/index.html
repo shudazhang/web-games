@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>悟空外传 · 忠实版</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>悟空外传 <span>忠实版</span></h1>
+      <div class="actions">
+        <button id="btn-new" type="button">新游戏</button>
+        <button id="btn-load" type="button">读档</button>
+        <button id="btn-save" type="button">存档</button>
+        <button id="btn-menu" type="button">菜单</button>
+        <button id="btn-title" type="button">标题</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="game-area">
+        <canvas id="game" width="320" height="224" aria-label="悟空外传游戏画面"></canvas>
+      </div>
+    </main>
+
+    <div class="controls" id="touch-controls">
+      <div class="dpad">
+        <button class="up" type="button" tabindex="-1" aria-label="上">▲</button>
+        <button class="left" type="button" tabindex="-1" aria-label="左">◀</button>
+        <button class="right" type="button" tabindex="-1" aria-label="右">▶</button>
+        <button class="down" type="button" tabindex="-1" aria-label="下">▼</button>
+      </div>
+      <div class="actions">
+        <button id="btn-confirm" type="button" tabindex="-1">确认</button>
+        <button id="btn-cancel" type="button" tabindex="-1">取消</button>
+      </div>
+    </div>
+
+    <footer class="foot">
+      方向键/WASD 移动 · J/空格确认 · K/Esc取消 · M菜单 · N静音 · R新游戏 · L读档 · 进度自动保存在本机
+    </footer>
+  </div>
+
+  <!-- 数据必须先于引擎加载（file:// 无 fetch） -->
+  <script src="data/wk-assets.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

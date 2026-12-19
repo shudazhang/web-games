@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b1020; color: #dfe6f2; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+.app { max-width: 1000px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.topbar h1 { font-size: 18px; margin: 0; color: #f2c14e; letter-spacing: 2px; }
+.topbar h1 span { font-size: 12px; color: #7fa8d8; letter-spacing: 0; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  background: #16233d; color: #dfe6f2; border: 1px solid #2e6b8a; border-radius: 4px;
+  padding: 5px 10px; font-size: 12px; cursor: pointer;
+}
+button:hover { background: #1e3355; border-color: #4aa0c8; }
+button:active { background: #2e6b8a; }
+
+.stage { width: 100%; display: flex; justify-content: center; }
+.game-area { position: relative; line-height: 0; border: 3px solid #f2c14e; border-radius: 4px; background: #000; box-shadow: 0 0 24px rgba(0,0,0,0.6); }
+#game { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.controls { width: 100%; display: flex; align-items: center; justify-content: center; gap: 48px; padding: 6px 0; }
+.dpad { display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 34px); gap: 2px; }
+.dpad button { width: 34px; height: 34px; padding: 0; font-size: 13px; border-radius: 4px; }
+.dpad .up { grid-column: 2; grid-row: 1; }
+.dpad .left { grid-column: 1; grid-row: 2; }
+.dpad .down { grid-column: 2; grid-row: 2; }
+.dpad .right { grid-column: 3; grid-row: 2; }
+.controls .actions { display: flex; gap: 8px; }
+.controls .actions button { width: 56px; height: 34px; font-size: 13px; }
+
+.foot { font-size: 11px; color: #7f8ba3; text-align: center; padding: 4px 0 10px; }
+
+@media (max-width: 640px) {
+  .topbar h1 { font-size: 15px; }
+  .controls { gap: 24px; }
+}
